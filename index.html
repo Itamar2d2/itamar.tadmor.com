@@ -126,6 +126,7 @@ h1,h2{font:var(--disp);text-transform:uppercase;letter-spacing:.18em;margin:0}
 .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px}
 .meta b{font:var(--disp);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
 .meta span{color:var(--soft);font-size:13px;white-space:nowrap}
+.card.empty .meta i{display:block;width:38%;height:1px;background:var(--line);margin-top:6px}
 /* project page */
 .phead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:end;padding-top:clamp(32px,5vw,64px)}
 .phead h1{font-size:clamp(24px,3vw,40px);margin:0 0 20px;line-height:1.25}
@@ -598,7 +599,10 @@ const escW=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const CATS={commercial:{t:'Commercial',d:'Studios, showrooms and brand spaces, designed and rendered for clients.'},design:{t:'Design',d:'Houses, interiors and furniture, from concept to finished renders.'},art:{t:'Art',d:'Personal work: imagined rooms, music sets, objects and series.'},work:{t:'All work',d:'Every 3D project, commercial, residential and personal.'}};
 const CAT_OF={'#revo-fitness':'commercial','#remotenergy':'commercial','#northern-cantilever-house':'design','#house-in-raanana':'design','#steel-frame-desk':'design','#rise-office':'commercial','#car-showcase':'commercial','#sea-tower':'design','#hillside-house':'design','#catwalk-living-room':'design','#ring-pendants':'design','#loft-interiors':'design','#desert-music-room':'design','#light-chambers':'art','#ocean-outposts':'art','#dark-halls':'art','#sun-pyramid':'art','#moon-walk':'art','#survive-medal':'art','#snare-drum':'commercial','#palm-courtyard-house':'design','#white-pool-house':'design','#ganesha-courtyard-house':'design','#home-bar':'design','#star-bridge':'art','#light-pillar':'art','#monolith':'art','#sea-bunker':'design','#vault-house':'design','#slanted-window-loft':'design','#linen-bedroom':'design','#framed-rooms':'design','#concrete-living-room':'design','#courtyard-dining-room':'design','#mountain-pool-house':'design','#cat-temple':'design','#gaming-desk':'design','#amar-rooms':'design','#kitchen-bar':'design','#gallery-hall':'commercial','#joystick-mount':'commercial','#motorbike-snow':'commercial','#suv-road':'commercial','#missiles':'commercial','#pill-packaging':'commercial','#logo-renders':'commercial','#lantern-columns':'commercial','#sad-puzzle':'art','#inverted-light':'art','#concrete-voids':'art','#lava-island-tower':'art'};
 works.forEach(w=>w.cat=CAT_OF[w.href]||'art');
+/* EMPTY: gallery shows empty frames while the work is being sorted; set false to bring the projects back */
+const EMPTY=true;
 const renderGrid=c=>{const list=c==='work'?works:works.filter(w=>w.cat===c);document.getElementById('gTitle').textContent=CATS[c].t;document.getElementById('gLede').textContent=CATS[c].d;
+ if(EMPTY){G.innerHTML=Array(c==='work'?9:6).fill('<div class="card empty" aria-hidden="true"><div class="thumb wf"><div></div></div><div class="meta"><i></i></div></div>').join('');return}
  G.innerHTML=list.map(w=>`<a class="card" href="${w.href}"><div class="thumb wf"><div><img src="${w.img}" alt="" loading="lazy"></div></div><div class="meta"><b>${escW(w.t)}</b><span>${escW(w.sub)}</span></div></a>`).join('')};
 
 /* menu: small wireframe solids, drawn as projected edges */
@@ -681,7 +685,7 @@ addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='Escape')box.hidd
 const H=document.getElementById('home'),VIEWS={menu:M,about:document.getElementById('aboutView'),pets:document.getElementById('petsView'),work:document.getElementById('work'),soon:SV,contact:CV},PR=document.getElementById('proj');
 let last='',gy=0,lastCat='';
 const navs=[...document.querySelectorAll('.top nav a')],back=document.getElementById('pBack');
-const route=()=>{let h=location.hash.slice(1);const SOON={},isS=!!SOON[h],isP=!!PJ[h],isG=!!CATS[h]&&!isS;
+const route=()=>{let h=location.hash.slice(1);if(EMPTY&&PJ[h]){location.replace('#'+((works.find(w=>w.href==='#'+h)||{}).cat||'work'));return}const SOON={},isS=!!SOON[h],isP=!!PJ[h],isG=!!CATS[h]&&!isS;
  if(isS){const[k,n]=SOON[h];soonO.d=SOL[k];soonO.svg.innerHTML=soonO.d.e.map(()=>'<line/>').join('');soonO.ls=[...soonO.svg.children];drawSolid(soonO);document.getElementById('soonTitle').textContent=CATS[h].t;document.getElementById('soonNote').textContent=n}box.hidden=true;if(CATS[last])gy=VIEWS.work.scrollTop;
  if(isP)renderProj(h);else document.title=isS?CATS[h].t+' | Coming soon | Itamar Tadmor':isG?CATS[h].t+' | Itamar Tadmor':h==='about'?'About me | Itamar Tadmor':h==='pets'?'About my pets | Itamar Tadmor':h==='contact'?'Contact | Itamar Tadmor':'Itamar Tadmor';
  if(isG)renderGrid(h);
