@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #home{overflow:hidden}
 #home canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 #home canvas:active{cursor:grabbing}
-.mark{position:absolute;left:0;right:0;top:calc(50% + 160px);display:flex;justify-content:center;z-index:2;pointer-events:none}
+.mark{position:absolute;left:0;right:0;top:calc(50% + 60px);display:flex;justify-content:center;z-index:2;pointer-events:none}
 .enter{pointer-events:auto;display:inline-flex;gap:14px;align-items:center;padding:12px 4px 12px calc(4px + .3em);font:var(--disp);font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
 .enter{opacity:.8;transition:opacity .3s,letter-spacing .4s}
 .enter:hover,.enter:focus-visible{opacity:1;letter-spacing:.38em}
@@ -275,7 +275,7 @@ svg[data-solid]{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.42)) drop-shadow(
 <body>
 
 <section id="home" class="view" aria-label="Home">
-  <canvas id="gl" aria-label="Rotating IT 3D logo, click to enter" style="cursor:pointer" onclick="location.hash='menu'"></canvas>
+  <canvas id="gl" aria-label="Rotating wireframe teapot, click to enter" style="cursor:pointer" onclick="location.hash='menu'"></canvas>
   <div class="mark"><a class="enter" href="#menu">Enter</a></div>
 </section>
 
@@ -764,8 +764,8 @@ if(window.THREE){
  const comp=THREE.EffectComposer?new THREE.EffectComposer(r):null,bloom=comp?new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.38,.32,.3):null;if(comp){comp.addPass(new THREE.RenderPass(sc,cam));comp.addPass(bloom)}
  const obj=new THREE.Group();sc.add(obj);
  const put=m=>{const box=new THREE.Box3().setFromObject(m),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());m.position.sub(c);const g=new THREE.Group();g.add(m);g.scale.setScalar(1.4/Math.max(s.x,s.y,s.z));obj.add(g)};
- obj.position.y=1.05;
- /* Utah teapot under the logo, turning the other way: Bezier patch grid lines, back lines hidden by an invisible copy */
+ obj.position.y=.72;
+ /* Utah teapot on the home screen: Bezier patch grid lines, back lines hidden by an invisible copy */
  let tea=null;if(THREE.TeapotGeometry){const S=12,K=4,g=new THREE.TeapotGeometry(1,S,true,true,true,true,true),p=g.attributes.position.array,R=S+1,np=p.length/3/(R*R),L=[];
   const at=(b,i,j)=>{const k=(b+i*R+j)*3;return[p[k],p[k+1],p[k+2]]};
   for(let q=0;q<np;q++){const b=q*R*R;for(let i=0;i<=S;i+=K)for(let j=0;j<S;j++)L.push(...at(b,i,j),...at(b,i,j+1));for(let j=0;j<=S;j+=K)for(let i=0;i<S;i++)L.push(...at(b,i,j),...at(b,i+1,j))}
@@ -773,10 +773,10 @@ if(window.THREE){
   const occ=new THREE.Mesh(g,new THREE.MeshBasicMaterial({colorWrite:false,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,side:THREE.DoubleSide}));
   g.computeBoundingBox();const bb=g.boundingBox,c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());
   const inner=new THREE.Group();occ.renderOrder=-1;inner.add(occ,new THREE.LineSegments(lg,eMat));inner.position.copy(c).multiplyScalar(-1);
-  tea=new THREE.Group();const spin=new THREE.Group();spin.add(inner);spin.scale.setScalar(1.15/Math.max(sz.x,sz.z));tea.add(spin);tea.rotation.x=.32;tea.position.y=-.28;tea.userData.spin=spin;sc.add(tea)}
+  tea=new THREE.Group();const spin=new THREE.Group();spin.add(inner);spin.scale.setScalar(2.5/Math.max(sz.x,sz.z));tea.add(spin);tea.rotation.x=.3;obj.add(tea)}
  const fallback=()=>{const geo=new THREE.IcosahedronGeometry(1.35,0);const m=new THREE.Mesh(geo,mat);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),eMat));obj.add(m)};
  const onModel=g=>{const ms=[];g.scene.traverse(o=>{if(o.isMesh)ms.push(o)});if(!ms.length)return fallback();ms.forEach(o=>{o.material=mat;o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,20),eMat))});put(g.scene)};
- try{new THREE.GLTFLoader().load('it3d.glb?v=4',onModel,undefined,fallback)}catch(e){fallback()}
+ if(!THREE.TeapotGeometry)try{new THREE.GLTFLoader().load('it3d.glb?v=4',onModel,undefined,fallback)}catch(e){fallback()}
  sc.add(new THREE.AmbientLight(0xffffff,.15));
  const l1=new THREE.PointLight(0xffffff,2.4,20);l1.position.set(-3,2,3);sc.add(l1);
  const l2=new THREE.PointLight(0xffffff,1.8,20);l2.position.set(3,-1.5,2.5);sc.add(l2);
@@ -788,7 +788,7 @@ if(window.THREE){
  cv.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)});
  cv.addEventListener('pointerup',()=>drag=false);
  cv.addEventListener('pointermove',e=>{if(drag){vy=(e.clientX-px)*.0009;vx=(e.clientY-py)*.0009;px=e.clientX;py=e.clientY}else{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)}});
- const loop=()=>{if(!H.classList.contains('off')){{obj.rotation.y+=vy;if(tea)tea.userData.spin.rotation.y-=vy;obj.rotation.x+=vx+(ty*.5-obj.rotation.x)*.03;vx*=.94;vy+=((still?.002:.006)-vy)*.02}l1.position.x=-3+tx*4;l2.position.y=-1.5-ty*3;eMat.uniforms.t.value=still?0:performance.now()/1000;comp?comp.render():r.render(sc,cam)}requestAnimationFrame(loop)};loop();
+ const loop=()=>{if(!H.classList.contains('off')){{obj.rotation.y+=vy;obj.rotation.x+=vx+(ty*.5-obj.rotation.x)*.03;vx*=.94;vy+=((still?.002:.006)-vy)*.02}l1.position.x=-3+tx*4;l2.position.y=-1.5-ty*3;eMat.uniforms.t.value=still?0:performance.now()/1000;comp?comp.render():r.render(sc,cam)}requestAnimationFrame(loop)};loop();
 }
 }
 </script>
