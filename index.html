@@ -287,7 +287,7 @@ svg[data-solid]{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.42)) drop-shadow(
     <a class="solid wf" href="#design"><svg viewBox="-110 -110 220 220" data-solid="gcapsule" aria-hidden="true"></svg><span><span class="caps">Design</span><small>Houses, interiors and furniture</small></span></a>
     <a class="solid wf" href="#art"><svg viewBox="-110 -110 220 220" data-solid="gspiral" aria-hidden="true"></svg><span><span class="caps">Art</span><small>Personal work and sets</small></span></a>
     <a class="solid wf" href="#about"><svg viewBox="-110 -110 220 220" data-solid="gtorus" aria-hidden="true"></svg><span><span class="caps">About me</span><small>The person behind the renders</small></span></a>
-    <a class="solid wf" href="#pets"><svg viewBox="-110 -110 220 220" data-solid="gdog" aria-hidden="true"></svg><span><span class="caps">About my pets</span><small>One dog, three cats, zero rules</small></span></a>
+    <a class="solid wf" href="#pets"><svg viewBox="-110 -110 220 220" data-solid="gcat" aria-hidden="true"></svg><span><span class="caps">About my pets</span><small>One dog, three cats, zero rules</small></span></a>
     <a class="solid wf" href="#contact"><svg viewBox="-110 -110 220 220" data-solid="gphone" aria-hidden="true"></svg><span><span class="caps">Contact</span><small>Say hi on Instagram</small></span></a>
   </nav>
 </section>
@@ -671,21 +671,21 @@ const GRID=(()=>{const out={},T=Math.PI*2;
  out.gdome=pack([mk(hem,16,6,{flip:1,cv:false,vs:[...Array(6).keys()].map(j=>(j+1)/6)})],.86,{tilt:.42});
  /* torus */
  const tor=(u,v)=>{const a=u*T,b=v*T,R=.68,r=.3;return[(R+r*Math.cos(b))*Math.cos(a),r*Math.sin(b),(R+r*Math.sin(0)+r*Math.cos(b))*Math.sin(a)*0+(R+r*Math.cos(b))*Math.sin(a)]};
- out.gtorus=pack([mk(tor,24,10,{cv:true,steps:72})],.95,{tilt:.62});
+ out.gtorus=pack([mk(tor,24,10,{cv:true,steps:72})],.78,{tilt:.62});
  /* wave: height field patch */
  const wav=(u,v)=>{const x=u*2-1,z=v*2-1;return[x*1.05,.16*Math.sin(x*3.2+1)*Math.cos(z*2.6)+.1*Math.sin(z*4.1-x),z*1.05]};
  out.gwave=pack([mk(wav,12,12,{cu:false,steps:40})],.86,{tilt:.62,both:1});
- /* dog head: grid parts (skull, muzzle, two ears), hidden lines removed by ray tests against the other parts */
+ /* cat head: grid parts (skull, two cheeks, two ears), hidden lines removed by ray tests against the other parts */
  {const P=[],N=[],Q=[],occ=[];let id=0;
   const part=(fn,Lu,Lv,ctr,oc,o={})=>{const g=mk(fn,Lu,Lv,o);for(let k=0;k<g.N.length;k+=3){const m=[(g.P[k*2]+g.P[k*2+3])/2-ctr[0],(g.P[k*2+1]+g.P[k*2+4])/2-ctr[1],(g.P[k*2+2]+g.P[k*2+5])/2-ctr[2]];if(m[0]*g.N[k]+m[1]*g.N[k+1]+m[2]*g.N[k+2]<0){g.N[k]*=-1;g.N[k+1]*=-1;g.N[k+2]*=-1}Q.push(id)}P.push(...g.P);N.push(...g.N);occ.push(oc);id++};
   const ell=(c,r,ax)=>(u,v)=>{const th=v*Math.PI,ph=u*T,a=Math.sin(th)*Math.cos(ph),b=Math.sin(th)*Math.sin(ph),z=Math.cos(th),q=ax==='z'?[a,b,z]:[a,z,b];return[c[0]+q[0]*r[0],c[1]+q[1]*r[1],c[2]+q[2]*r[2]]};
   const vs=n=>[...Array(n-1).keys()].map(j=>(j+1)/n);
-  const hc=[0,.08,.08],hr=[.52,.5,.5];part(ell(hc,hr,'y'),14,9,hc,[hc,hr],{cv:false,vs:vs(9),steps:56});
-  const mc=[0,-.2,-.5],mr=[.22,.18,.5];part(ell(mc,mr,'z'),12,6,mc,[mc,mr],{cv:false,vs:vs(6),steps:40});
-  for(const sx of[1,-1]){const A=[.4*sx,1.02,.12],B=[.27*sx,.42,.1],R=.21;
-   const ear=(u,v)=>{const ph=u*T,b=[B[0]+R*Math.cos(ph),B[1],B[2]+R*.42*Math.sin(ph)];return[A[0]+(b[0]-A[0])*v,A[1]+(b[1]-A[1])*v,A[2]+(b[2]-A[2])*v]};
-   const c=[(A[0]*.4+B[0]*.6),(A[1]*.4+B[1]*.6),B[2]];part(ear,8,4,c,[c,[.13,.24,.06]],{vs:[.25,.5,.75,1],steps:24})}
-  out.gdog={p:new Float32Array(P),n:new Float32Array(N),q:Q,occ,s:.84,osc:-.8,amp:.55,tilt:.12};}
+  const hc=[0,.04,.06],hr=[.56,.47,.5];part(ell(hc,hr,'y'),14,9,hc,[hc,hr],{cv:false,vs:vs(9),steps:56});
+  for(const sx of[1,-1]){const mc=[.11*sx,-.18,-.33],mr=[.14,.1,.12];part(ell(mc,mr,"z"),8,4,mc,[mc,mr],{cv:false,vs:vs(4),steps:32})}
+  for(const sx of[1,-1]){const A=[.46*sx,.86,.1],B=[.3*sx,.3,.06],R=.22;
+   const ear=(u,v)=>{const ph=u*T,b=[B[0]+R*Math.cos(ph),B[1],B[2]+R*.4*Math.sin(ph)];return[A[0]+(b[0]-A[0])*v,A[1]+(b[1]-A[1])*v,A[2]+(b[2]-A[2])*v]};
+   const c=[(A[0]*.4+B[0]*.6),(A[1]*.4+B[1]*.6),B[2]];part(ear,8,4,c,[c,[.14,.2,.06]],{vs:[.25,.5,.75,1],steps:24})}
+  out.gcat={p:new Float32Array(P),n:new Float32Array(N),q:Q,occ,s:.9,osc:-.35,amp:.5,tilt:.12};}
  /* phone: rounded slab with a grid on the screen and back, rings around the sides, camera bump */
  {const P=[],N=[],W=.5,H=1,R=.16,D=.075,sg=(a,b,n)=>{P.push(...a,...b);N.push(...n)};
   const ext=(x,w,h,r)=>{const q=Math.abs(x)-(w-r);return q>0?h-r+Math.sqrt(Math.max(0,r*r-q*q)):h};
