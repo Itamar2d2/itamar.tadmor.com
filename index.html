@@ -685,7 +685,7 @@ const GRID=(()=>{const out={},T=Math.PI*2;
   for(const sx of[1,-1]){const A=[.46*sx,.86,.1],B=[.3*sx,.3,.06],R=.22;
    const ear=(u,v)=>{const ph=u*T,b=[B[0]+R*Math.cos(ph),B[1],B[2]+R*.4*Math.sin(ph)];return[A[0]+(b[0]-A[0])*v,A[1]+(b[1]-A[1])*v,A[2]+(b[2]-A[2])*v]};
    const c=[(A[0]*.4+B[0]*.6),(A[1]*.4+B[1]*.6),B[2]];part(ear,8,4,c,[c,[.14,.2,.06]],{vs:[.25,.5,.75,1],steps:24})}
-  out.gcat={p:new Float32Array(P),n:new Float32Array(N),q:Q,occ,s:.9,osc:-.35,amp:.5,tilt:.12};}
+  out.gcat={p:new Float32Array(P),n:new Float32Array(N),q:Q,occ,s:1.08,osc:-.35,amp:.5,tilt:.12};}
  /* phone: rounded slab with a grid on the screen and back, rings around the sides, camera bump */
  {const P=[],N=[],W=.5,H=1,R=.16,D=.075,sg=(a,b,n)=>{P.push(...a,...b);N.push(...n)};
   const ext=(x,w,h,r)=>{const q=Math.abs(x)-(w-r);return q>0?h-r+Math.sqrt(Math.max(0,r*r-q*q)):h};
