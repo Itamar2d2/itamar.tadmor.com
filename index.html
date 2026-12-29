@@ -271,10 +271,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){.view,.thumb img,.wf::after{transition:none}}
 svg[data-solid]{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.42)) drop-shadow(0 0 6px rgba(255,255,255,.16))}@media(max-width:640px){.solids{gap:0}.solid{padding:6px 16px;gap:22px}.solid svg{width:76px}}
 /* projects: things built outside the gallery, first one is Solie */
-.solids>.solid:nth-child(-n+4){grid-column:span 3}
-.solids>.solid:nth-child(n+5){grid-column:span 4}
+.solids>.solid{grid-column:span 3}
 .solids{grid-template-columns:repeat(12,minmax(0,1fr))}
 @media(min-width:641px){.solid small{text-align:center}}
+/* game design: panoramic cards, first project full width, the rest in pairs */
+.grid.pano{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pano .card:first-child{grid-column:1/-1}
+.pano .thumb{aspect-ratio:2.39}
 .app{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
 .app .shot{display:block;aspect-ratio:5/4;background:var(--panel)}
 .app .shot img{display:block;width:100%;height:100%;object-fit:cover}
@@ -306,7 +309,7 @@ a.store:hover{background:none;color:var(--ink)}
 .steps figcaption{margin-top:22px;color:#c9ccd3;font-size:15px}
 .steps b{display:block;font:var(--disp);font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
 .sol-note{color:var(--soft);font-size:14px;margin:clamp(40px,6vw,72px) 0 0;padding-top:24px;border-top:1px solid var(--line)}
-@media(max-width:1000px) and (min-width:601px){.top{flex-wrap:wrap;row-gap:12px}.top nav{width:100%;gap:clamp(14px,2.4vw,24px)}.top nav a{letter-spacing:.14em;font-size:11px}}
+@media(max-width:1200px) and (min-width:601px){.top{flex-wrap:wrap;row-gap:12px}.top nav{width:100%;overflow-x:auto;scrollbar-width:none;gap:clamp(14px,2.4vw,24px)}.top nav a{flex:none;letter-spacing:.14em;font-size:11px}}
 @media(max-width:760px){.app,.sol-hero{grid-template-columns:minmax(0,1fr)}.sol-hero .phone{max-width:260px}}
 @media(max-width:640px){.solids{grid-template-columns:minmax(0,1fr)}.solids>.solid:nth-child(n){grid-column:auto}}
 @media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr);gap:44px}.steps .phone{max-width:260px;margin:0 auto}.store{flex:1 1 160px;min-width:0;padding:10px 14px;gap:12px}}
@@ -327,6 +330,7 @@ a.store:hover{background:none;color:var(--ink)}
     <a class="solid wf" href="#commercial"><svg viewBox="-110 -110 220 220" data-solid="tower" aria-hidden="true"></svg><span><span class="caps">Commercial</span><small>Studios and brand spaces</small></span></a>
     <a class="solid wf" href="#design"><svg viewBox="-110 -110 220 220" data-solid="chair" aria-hidden="true"></svg><span><span class="caps">Design</span><small>Houses, interiors and furniture</small></span></a>
     <a class="solid wf" href="#art"><svg viewBox="-110 -110 220 220" data-solid="star" aria-hidden="true"></svg><span><span class="caps">Art</span><small>Personal work and sets</small></span></a>
+    <a class="solid wf" href="#games"><svg viewBox="-110 -110 220 220" data-solid="dpad" aria-hidden="true"></svg><span><span class="caps">Game design</span><small>Levels and game worlds</small></span></a>
     <a class="solid wf" href="#projects"><svg viewBox="-110 -110 220 220" data-solid="nest" aria-hidden="true"></svg><span><span class="caps">Projects</span><small>Beyond the renders</small></span></a>
     <a class="solid wf" href="#about"><svg viewBox="-110 -110 220 220" data-solid="qmark" aria-hidden="true"></svg><span><span class="caps">About me</span><small>The person behind the renders</small></span></a>
     <a class="solid wf" href="#pets"><svg viewBox="-110 -110 220 220" data-solid="fox" aria-hidden="true"></svg><span><span class="caps">About my pets</span><small>One dog, three cats, zero rules</small></span></a>
@@ -360,7 +364,7 @@ a.store:hover{background:none;color:var(--ink)}
 </section>
 
 <section id="aboutView" class="view off deco" aria-label="About me">
-  <header class="top"><a class="brand" href="#menu">Itamar Tadmor</a><nav><a href="#commercial">Commercial</a><a href="#design">Design</a><a href="#art">Art</a><a href="#projects">Projects</a><a href="#about" class=sep>About me</a><a href="#pets">About my pets</a><a href="#contact">Contact</a></nav></header>
+  <header class="top"><a class="brand" href="#menu">Itamar Tadmor</a><nav><a href="#commercial">Commercial</a><a href="#design">Design</a><a href="#art">Art</a><a href="#games">Game design</a><a href="#projects">Projects</a><a href="#about" class=sep>About me</a><a href="#pets">About my pets</a><a href="#contact">Contact</a></nav></header>
   <div class="deco-wrap">
     <div class="deco-hero">
       <figure class="deco-photo">
@@ -392,7 +396,7 @@ a.store:hover{background:none;color:var(--ink)}
 </section>
 
 <section id="petsView" class="view off" aria-label="About my pets">
-  <header class="top"><a class="brand" href="#menu">Itamar Tadmor</a><nav><a href="#commercial">Commercial</a><a href="#design">Design</a><a href="#art">Art</a><a href="#projects">Projects</a><a href="#about" class=sep>About me</a><a href="#pets">About my pets</a><a href="#contact">Contact</a></nav></header>
+  <header class="top"><a class="brand" href="#menu">Itamar Tadmor</a><nav><a href="#commercial">Commercial</a><a href="#design">Design</a><a href="#art">Art</a><a href="#games">Game design</a><a href="#projects">Projects</a><a href="#about" class=sep>About me</a><a href="#pets">About my pets</a><a href="#contact">Contact</a></nav></header>
   <div class="hall">
     <header class="hall-head">
       <p class="hall-kick">About my pets</p>
@@ -411,7 +415,7 @@ a.store:hover{background:none;color:var(--ink)}
 </section>
 
 <section id="projectsView" class="view off" aria-label="Projects">
-  <header class="top"><a class="brand" href="#menu">Itamar Tadmor</a><nav><a href="#commercial">Commercial</a><a href="#design">Design</a><a href="#art">Art</a><a href="#projects">Projects</a><a href="#about" class=sep>About me</a><a href="#pets">About my pets</a><a href="#contact">Contact</a></nav></header>
+  <header class="top"><a class="brand" href="#menu">Itamar Tadmor</a><nav><a href="#commercial">Commercial</a><a href="#design">Design</a><a href="#art">Art</a><a href="#games">Game design</a><a href="#projects">Projects</a><a href="#about" class=sep>About me</a><a href="#pets">About my pets</a><a href="#contact">Contact</a></nav></header>
   <div class="wrap">
     <h1 class="ph1">Projects</h1>
     <p class="lede">Things I build beyond the renders.</p>
@@ -428,7 +432,7 @@ a.store:hover{background:none;color:var(--ink)}
 </section>
 
 <section id="solieView" class="view off" aria-label="Solie">
-  <header class="top"><a class="brand" href="#menu">Itamar Tadmor</a><nav><a href="#commercial">Commercial</a><a href="#design">Design</a><a href="#art">Art</a><a href="#projects">Projects</a><a href="#about" class=sep>About me</a><a href="#pets">About my pets</a><a href="#contact">Contact</a></nav></header>
+  <header class="top"><a class="brand" href="#menu">Itamar Tadmor</a><nav><a href="#commercial">Commercial</a><a href="#design">Design</a><a href="#art">Art</a><a href="#games">Game design</a><a href="#projects">Projects</a><a href="#about" class=sep>About me</a><a href="#pets">About my pets</a><a href="#contact">Contact</a></nav></header>
   <div class="wrap">
     <div class="sol-hero">
       <div>
@@ -456,7 +460,7 @@ a.store:hover{background:none;color:var(--ink)}
 </section>
 
 <section id="work" class="view off" aria-label="Gallery">
-  <header class="top"><a class="brand" href="#menu">Itamar Tadmor</a><nav><a href="#commercial">Commercial</a><a href="#design">Design</a><a href="#art">Art</a><a href="#projects">Projects</a><a href="#about" class=sep>About me</a><a href="#pets">About my pets</a><a href="#contact">Contact</a></nav></header>
+  <header class="top"><a class="brand" href="#menu">Itamar Tadmor</a><nav><a href="#commercial">Commercial</a><a href="#design">Design</a><a href="#art">Art</a><a href="#games">Game design</a><a href="#projects">Projects</a><a href="#about" class=sep>About me</a><a href="#pets">About my pets</a><a href="#contact">Contact</a></nav></header>
   <div class="wrap">
     <h1 class="ph1" id="gTitle">Gallery</h1>
     <p class="lede" id="gLede"></p>
@@ -465,7 +469,7 @@ a.store:hover{background:none;color:var(--ink)}
 </section>
 
 <section id="proj" class="view off" aria-label="Project">
-  <header class="top"><a class="brand" href="#menu">Itamar Tadmor</a><nav><a href="#commercial">Commercial</a><a href="#design">Design</a><a href="#art">Art</a><a href="#projects">Projects</a><a href="#about" class=sep>About me</a><a href="#pets">About my pets</a><a href="#contact">Contact</a></nav></header>
+  <header class="top"><a class="brand" href="#menu">Itamar Tadmor</a><nav><a href="#commercial">Commercial</a><a href="#design">Design</a><a href="#art">Art</a><a href="#games">Game design</a><a href="#projects">Projects</a><a href="#about" class=sep>About me</a><a href="#pets">About my pets</a><a href="#contact">Contact</a></nav></header>
   <div class="wrap">
     <div class="phead">
       <div>
@@ -493,6 +497,14 @@ a.store:hover{background:none;color:var(--ink)}
 <script>
 {
 const PJ={
+ 'missile-city':{t:'Missile City',kind:'Game environment',pre:'mcity',n:20,live:true,k4:true,
+  desc:'An underground missile base, designed as a game level. A long concrete vault with a blast door at its end, seven missiles on their trailers and racks of spares behind them. Every prop carries the marks of PSS, the fictional company that runs the place. When the alarm goes off, the same hall turns amber.',
+  facts:[['Project','Game environment and level design'],['Work','Modelling, props, lighting and rendering'],['Made with','Blender, built with code'],['Images','20']],
+  alt:'Concrete underground hall with two rows of missiles on orange trailers',
+  caps:{1:'The main hall',2:'The hall from the loading end',3:'Vindicator',4:'Avenger',5:'Obliterator',6:'Warbringer',7:'Destructor',8:'Striker',9:'Annihilator II',10:'PSS marking',11:'Destructor, carbon fibre and straps',12:'Destructor rack',13:'Storage racks',14:'Striker crates',15:'Overhead crane',16:'The blast door',17:'The blast door, alarm on',18:'The main hall, alarm on',19:'Vindicator, alarm on',20:'Destructor, alarm on'},
+  rows:[[2],[3,4],[5,6],[7,8],[9,10],[11],[12,13],[14,15],[16,17],[18],[19,20]],
+  rowCap:['The hall from the loading end','Vindicator · Avenger','Obliterator · Warbringer','Destructor · Striker','Annihilator II · PSS marking','Destructor, carbon fibre and straps','Destructor rack · Storage racks','Striker crates · Overhead crane','The blast door, before and during the alarm','The main hall, alarm on','Vindicator · Destructor, alarm on'],
+  ratio:()=>2.39,wide:true},
  'northern-cantilever-house':{t:'Northern Cantilever House',kind:'Residential',pre:'nch',n:20,
   desc:'A concrete house lifted into a snowed-in pine forest. The upper volume reaches out over its base, and inside, a double-height loft opens to the trees through slanted, black-framed glass.',
   facts:[['Project','Residential concept'],['Work','3D modelling and visualisation'],['Images','20']],
@@ -623,6 +635,7 @@ const PJ={
  'lava-island-tower':{t:"Lava Island Tower",kind:"Personal",pre:'lava45',n:1,desc:"A white branching tower topped with a wire frame, standing on a glowing island of lava in a calm sea.",facts:[['Project',"Personal"],['Work','3D modelling and visualisation'],['Images','1']],alt:"The tower",caps:{"1": "The tower"},rows:[],rowCap:[],ratio:n=>({"1": 0.667})[n]}
 };
 const works=[
+ {t:'Missile City',c:'3D',sub:'Game environment',href:'#missile-city',img:'img/mcity-cover.webp'},
  {t:'Northern Cantilever House',c:'3D',sub:'Residential',href:'#northern-cantilever-house',img:'img/nch-cover.webp'},
  {t:'Pilates by Revo Fitness',c:'3D',sub:'Commercial',href:'#revo-fitness',img:'img/revo-cover.webp'},
  {t:'RemotEnergy',c:'3D',sub:'Commercial',href:'#remotenergy',img:'img/re-cover.webp'},
@@ -683,17 +696,22 @@ const works=[
 ];
 const G=document.getElementById('grid');
 const escW=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const CATS={commercial:{t:'Commercial',d:'Studios, showrooms and brand spaces, designed and rendered for clients.'},design:{t:'Design',d:'Houses, interiors and furniture, from concept to finished renders.'},art:{t:'Art',d:'Personal work: imagined rooms, music sets, objects and series.'},work:{t:'All work',d:'Every 3D project, commercial, residential and personal.'}};
-const CAT_OF={'#revo-fitness':'commercial','#remotenergy':'commercial','#northern-cantilever-house':'design','#house-in-raanana':'design','#steel-frame-desk':'design','#rise-office':'commercial','#car-showcase':'commercial','#sea-tower':'design','#hillside-house':'design','#catwalk-living-room':'design','#ring-pendants':'design','#loft-interiors':'design','#desert-music-room':'design','#light-chambers':'art','#ocean-outposts':'art','#dark-halls':'art','#sun-pyramid':'art','#moon-walk':'art','#survive-medal':'art','#snare-drum':'commercial','#palm-courtyard-house':'design','#white-pool-house':'design','#ganesha-courtyard-house':'design','#home-bar':'design','#star-bridge':'art','#light-pillar':'art','#monolith':'art','#sea-bunker':'design','#vault-house':'design','#slanted-window-loft':'design','#linen-bedroom':'design','#framed-rooms':'design','#concrete-living-room':'design','#courtyard-dining-room':'design','#mountain-pool-house':'design','#cat-temple':'design','#gaming-desk':'design','#amar-rooms':'design','#kitchen-bar':'design','#gallery-hall':'commercial','#joystick-mount':'commercial','#motorbike-snow':'commercial','#suv-road':'commercial','#missiles':'commercial','#pill-packaging':'commercial','#logo-renders':'commercial','#lantern-columns':'commercial','#sad-puzzle':'art','#inverted-light':'art','#concrete-voids':'art','#lava-island-tower':'art'};
+const CATS={commercial:{t:'Commercial',d:'Studios, showrooms and brand spaces, designed and rendered for clients.'},design:{t:'Design',d:'Houses, interiors and furniture, from concept to finished renders.'},art:{t:'Art',d:'Personal work: imagined rooms, music sets, objects and series.'},games:{t:'Game design',d:'Levels, environments and props for game worlds.',pano:true},work:{t:'All work',d:'Every 3D project, commercial, residential and personal.'}};
+const CAT_OF={'#missile-city':'games','#revo-fitness':'commercial','#remotenergy':'commercial','#northern-cantilever-house':'design','#house-in-raanana':'design','#steel-frame-desk':'design','#rise-office':'commercial','#car-showcase':'commercial','#sea-tower':'design','#hillside-house':'design','#catwalk-living-room':'design','#ring-pendants':'design','#loft-interiors':'design','#desert-music-room':'design','#light-chambers':'art','#ocean-outposts':'art','#dark-halls':'art','#sun-pyramid':'art','#moon-walk':'art','#survive-medal':'art','#snare-drum':'commercial','#palm-courtyard-house':'design','#white-pool-house':'design','#ganesha-courtyard-house':'design','#home-bar':'design','#star-bridge':'art','#light-pillar':'art','#monolith':'art','#sea-bunker':'design','#vault-house':'design','#slanted-window-loft':'design','#linen-bedroom':'design','#framed-rooms':'design','#concrete-living-room':'design','#courtyard-dining-room':'design','#mountain-pool-house':'design','#cat-temple':'design','#gaming-desk':'design','#amar-rooms':'design','#kitchen-bar':'design','#gallery-hall':'commercial','#joystick-mount':'commercial','#motorbike-snow':'commercial','#suv-road':'commercial','#missiles':'commercial','#pill-packaging':'commercial','#logo-renders':'commercial','#lantern-columns':'commercial','#sad-puzzle':'art','#inverted-light':'art','#concrete-voids':'art','#lava-island-tower':'art'};
 works.forEach(w=>w.cat=CAT_OF[w.href]||'art');
-/* EMPTY: gallery shows empty frames while the work is being sorted; set false to bring the projects back */
+/* EMPTY: gallery shows empty frames while the work is being sorted; set false to bring the projects back.
+   Projects with live:true in PJ are shown either way */
 const EMPTY=true;
-const renderGrid=c=>{const list=c==='work'?works:works.filter(w=>w.cat===c);document.getElementById('gTitle').textContent=CATS[c].t;document.getElementById('gLede').textContent=CATS[c].d;
- if(EMPTY){G.innerHTML=Array(c==='work'?9:6).fill('<div class="card empty" aria-hidden="true"><div class="thumb wf"><div></div></div><div class="meta"><i></i></div></div>').join('');return}
+const shown=k=>!!PJ[k]&&(!EMPTY||!!PJ[k].live);
+const renderGrid=c=>{const list=works.filter(w=>(c==='work'||w.cat===c)&&shown(w.href.slice(1)));G.classList.toggle('pano',!!CATS[c].pano);document.getElementById('gTitle').textContent=CATS[c].t;document.getElementById('gLede').textContent=CATS[c].d;
+ if(EMPTY&&(c==='work'||!list.length)){G.innerHTML=Array(c==='work'?9:6).fill('<div class="card empty" aria-hidden="true"><div class="thumb wf"><div></div></div><div class="meta"><i></i></div></div>').join('');return}
  G.innerHTML=list.map(w=>`<a class="card" href="${w.href}"><div class="thumb wf"><div><img src="${w.img}" alt="" loading="lazy"></div></div><div class="meta"><b>${escW(w.t)}</b><span>${escW(w.sub)}</span></div></a>`).join('')};
 
 /* menu: small wireframe solids, drawn as projected edges */
 const SOL={
+ dpad:(()=>{const v=[],e=[],a=.34,b=1,d=.2,C=[[a,a],[a,b],[-a,b],[-a,a],[-b,a],[-b,-a],[-a,-a],[-a,-b],[a,-b],[a,-a],[b,-a],[b,a]];for(const z of[-d,d])C.forEach(([x,y])=>v.push([x,y,z]));for(let i=0;i<12;i++){const j=(i+1)%12;e.push([i,j],[i+12,j+12],[i,i+12])}
+  for(const z of[-d,d])for(const[x,y]of[[0,1],[1,0],[0,-1],[-1,0]]){const k=v.length;for(const[p,q]of[[.8,0],[.56,.15],[.56,-.15]])v.push([x*p+y*q,y*p+x*q,z]);e.push([k,k+1],[k+1,k+2],[k+2,k])}
+  return{v,e,s:.8,osc:0,amp:.75}})(),
  nest:(()=>{const v=[],e=[];for(const r of[.82,.41]){const b=v.length;for(let i=0;i<8;i++)v.push([i&1?r:-r,i&2?r:-r,i&4?r:-r]);for(let i=0;i<8;i++)for(const k of[1,2,4])if(!(i&k))e.push([b+i,b+(i|k)])}for(let i=0;i<8;i++)e.push([i,i+8]);return{v,e,s:.8}})(),
  qmark:{osc:0,amp:.55,v:[[-0.337,0.555,0.085],[-0.217,0.435,0.085],[-0.217,0.435,-0.085],[-0.337,0.555,-0.085],[-0.202,0.686,0.085],[-0.117,0.539,0.085],[-0.117,0.539,-0.085],[-0.202,0.686,-0.085],[0.0,0.74,0.085],[0.0,0.57,0.085],[0.0,0.57,-0.085],[0.0,0.74,-0.085],[0.203,0.686,0.085],[0.117,0.539,0.085],[0.117,0.539,-0.085],[0.203,0.686,-0.085],[0.351,0.537,0.085],[0.204,0.452,0.085],[0.204,0.452,-0.085],[0.351,0.537,-0.085],[0.405,0.335,0.085],[0.235,0.335,0.085],[0.235,0.335,-0.085],[0.405,0.335,-0.085],[0.351,0.133,0.085],[0.204,0.217,0.085],[0.204,0.217,-0.085],[0.351,0.133,-0.085],[0.203,-0.016,0.085],[0.118,0.131,0.085],[0.118,0.131,-0.085],[0.203,-0.016,-0.085],[0.064,-0.041,0.085],[-0.064,0.071,0.085],[-0.064,0.071,-0.085],[0.064,-0.041,-0.085],[0.085,-0.125,0.085],[-0.085,-0.125,0.085],[-0.085,-0.125,-0.085],[0.085,-0.125,-0.085],[0.085,-0.345,0.085],[-0.085,-0.345,0.085],[-0.085,-0.345,-0.085],[0.085,-0.345,-0.085],[0.095,-0.55,0.095],[-0.095,-0.55,0.095],[-0.095,-0.74,0.095],[0.095,-0.74,0.095],[0.095,-0.55,-0.095],[-0.095,-0.55,-0.095],[-0.095,-0.74,-0.095],[0.095,-0.74,-0.095]],e:[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7],[8,9],[9,10],[10,11],[11,8],[4,8],[5,9],[6,10],[7,11],[12,13],[13,14],[14,15],[15,12],[8,12],[9,13],[10,14],[11,15],[16,17],[17,18],[18,19],[19,16],[12,16],[13,17],[14,18],[15,19],[20,21],[21,22],[22,23],[23,20],[16,20],[17,21],[18,22],[19,23],[24,25],[25,26],[26,27],[27,24],[20,24],[21,25],[22,26],[23,27],[28,29],[29,30],[30,31],[31,28],[24,28],[25,29],[26,30],[27,31],[32,33],[33,34],[34,35],[35,32],[28,32],[29,33],[30,34],[31,35],[36,37],[37,38],[38,39],[39,36],[32,36],[33,37],[34,38],[35,39],[40,41],[41,42],[42,43],[43,40],[36,40],[37,41],[38,42],[39,43],[44,45],[48,49],[44,48],[45,46],[49,50],[45,49],[46,47],[50,51],[46,50],[47,44],[51,48],[47,51]],s:.95},
  bust:(()=>{const p=(1+Math.sqrt(5))/2,I=[[-1,p,0],[1,p,0],[-1,-p,0],[1,-p,0],[0,-1,p],[0,1,p],[0,-1,-p],[0,1,-p],[p,0,-1],[p,0,1],[-p,0,-1],[-p,0,1]],n=Math.hypot(1,p);
@@ -760,11 +778,11 @@ const renderProj=k=>{cp=PJ[k];const $=id=>document.getElementById(id);
  document.querySelector('.phead').classList.toggle('wide',!!cp.wide);
  $('pHero').innerHTML=`<img src="${src(1)}" alt="${esc(cp.alt)}">`;
  $('rows').innerHTML=cp.rows.map((r,j)=>`<div class="row" style="grid-template-columns:${r.map(n=>cp.ratio(n).toFixed(3)+'fr').join(' ')}">${r.map(n=>`<button type="button" data-n="${n}" style="aspect-ratio:${cp.ratio(n).toFixed(3)}"><img src="${src(n)}" alt="${esc(cp.caps[n])}" loading="lazy"></button>`).join('')}</div><p class="cap">${esc(cp.rowCap[j])}</p>`).join('');
- const nk=keys[(keys.indexOf(k)+1)%keys.length];$('pNext').href='#'+nk;$('pNext').textContent='Next: '+PJ[nk].t};
+ const ks=keys.filter(shown),nk=ks[(ks.indexOf(k)+1)%ks.length];$('pNext').hidden=nk===k;$('pNext').href='#'+nk;$('pNext').textContent='Next: '+PJ[nk].t};
 
 const box=document.getElementById('box'),bArt=document.getElementById('boxArt'),bCap=document.getElementById('boxCap'),pv=document.getElementById('prev'),nx=document.getElementById('next');
 let cn=0;
-const show=n=>{cn=(n+cp.n-1)%cp.n+1;bArt.innerHTML=`<img src="${src(cn)}" alt="${esc(cp.caps[cn])}">`;bCap.textContent=cp.n<2?cp.caps[cn]:`${cp.caps[cn]}  ${cn} / ${cp.n}`;pv.hidden=nx.hidden=cp.n<2;box.hidden=false};
+const show=n=>{cn=(n+cp.n-1)%cp.n+1;bArt.innerHTML=`<img src="${cp.k4?src(cn).replace('.webp','-4k.webp'):src(cn)}" alt="${esc(cp.caps[cn])}">`;bCap.textContent=cp.n<2?cp.caps[cn]:`${cp.caps[cn]}  ${cn} / ${cp.n}`;pv.hidden=nx.hidden=cp.n<2;box.hidden=false};
 document.getElementById('proj').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)show(+b.dataset.n)});
 pv.onclick=()=>show(cn-1);nx.onclick=()=>show(cn+1);
 document.getElementById('close').onclick=()=>box.hidden=true;
@@ -777,7 +795,7 @@ document.getElementById('stores').innerHTML=STORES.map(([n,u,l,i])=>u?`<a class=
 const H=document.getElementById('home'),VIEWS={projects:document.getElementById('projectsView'),solie:document.getElementById('solieView'),menu:M,about:document.getElementById('aboutView'),pets:document.getElementById('petsView'),work:document.getElementById('work'),soon:SV,contact:CV},PR=document.getElementById('proj');
 let last='',gy=0,lastCat='';
 const navs=[...document.querySelectorAll('.top nav a')],back=document.getElementById('pBack');
-const route=()=>{let h=location.hash.slice(1);if(EMPTY&&PJ[h]){location.replace('#'+((works.find(w=>w.href==='#'+h)||{}).cat||'work'));return}const SOON={},isS=!!SOON[h],isP=!!PJ[h],isG=!!CATS[h]&&!isS;
+const route=()=>{let h=location.hash.slice(1);if(PJ[h]&&!shown(h)){location.replace('#'+((works.find(w=>w.href==='#'+h)||{}).cat||'work'));return}const SOON={},isS=!!SOON[h],isP=!!PJ[h],isG=!!CATS[h]&&!isS;
  if(isS){const[k,n]=SOON[h];soonO.d=SOL[k];soonO.svg.innerHTML=soonO.d.e.map(()=>'<line/>').join('');soonO.ls=[...soonO.svg.children];drawSolid(soonO);document.getElementById('soonTitle').textContent=CATS[h].t;document.getElementById('soonNote').textContent=n}box.hidden=true;if(CATS[last])gy=VIEWS.work.scrollTop;
  if(isP)renderProj(h);else document.title=isS?CATS[h].t+' | Coming soon | Itamar Tadmor':isG?CATS[h].t+' | Itamar Tadmor':h==='about'?'About me | Itamar Tadmor':h==='pets'?'About my pets | Itamar Tadmor':h==='contact'?'Contact | Itamar Tadmor':h==='projects'?'Projects | Itamar Tadmor':h==='solie'?'Solie | Itamar Tadmor':'Itamar Tadmor';
  if(isG)renderGrid(h);
