@@ -290,9 +290,13 @@ svg[data-solid]{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.42)) drop-shadow(
 .sol-hero .lead{font-size:clamp(18px,1.7vw,21px);line-height:1.55;margin:0 0 16px;max-width:48ch}
 .sol-hero .txt{color:#c9ccd3;margin:0 0 30px;max-width:54ch}
 .stores{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 36px}
-.store{display:flex;flex-direction:column;justify-content:center;min-width:190px;min-height:64px;padding:10px 20px;border:1px solid var(--line);color:var(--soft)}
+.store{display:flex;align-items:center;gap:14px;min-width:200px;min-height:64px;padding:10px 20px;border:1px solid var(--line);color:var(--soft)}
+.store svg{width:28px;height:30px;flex:none;color:var(--ink)}
+a.store svg{color:inherit}
+.store small,.store b{display:block;white-space:nowrap}
 .store small{font-size:12px;line-height:1.4}
-.store b{font-weight:400;font-size:18px;line-height:1.35}
+.store b{font-weight:400;font-size:18px;line-height:1.35;color:var(--ink)}
+a.store b{color:inherit}
 a.store{border-color:var(--ink);background:var(--ink);color:var(--night)}
 a.store:hover{background:none;color:var(--ink)}
 .phone{display:block;width:100%;height:auto;border-radius:clamp(20px,2.4vw,30px)}
@@ -305,7 +309,7 @@ a.store:hover{background:none;color:var(--ink)}
 @media(max-width:1000px) and (min-width:601px){.top{flex-wrap:wrap;row-gap:12px}.top nav{width:100%;gap:clamp(14px,2.4vw,24px)}.top nav a{letter-spacing:.14em;font-size:11px}}
 @media(max-width:760px){.app,.sol-hero{grid-template-columns:minmax(0,1fr)}.sol-hero .phone{max-width:260px}}
 @media(max-width:640px){.solids{grid-template-columns:minmax(0,1fr)}.solids>.solid:nth-child(n){grid-column:auto}}
-@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr);gap:44px}.steps .phone{max-width:260px;margin:0 auto}.store{flex:1 1 150px;min-width:0}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr);gap:44px}.steps .phone{max-width:260px;margin:0 auto}.store{flex:1 1 160px;min-width:0;padding:10px 14px;gap:12px}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
@@ -767,8 +771,8 @@ document.getElementById('close').onclick=()=>box.hidden=true;
 addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='Escape')box.hidden=true;if(cn&&e.key==='ArrowLeft')show(cn-1);if(cn&&e.key==='ArrowRight')show(cn+1)});
 
 /* Solie store links: paste the public store address when the app goes live there; empty = "Coming soon" */
-const STORES=[['Google Play','','Get it on'],['App Store','','Download on the']];
-document.getElementById('stores').innerHTML=STORES.map(([n,u,l])=>u?`<a class="store" href="${u}" target="_blank" rel="noopener"><small>${l}</small><b>${n}</b></a>`:`<span class="store"><small>Coming soon to</small><b>${n}</b></span>`).join('');
+const STORES=[['Google Play','','Get it on','<svg viewBox="0 0 256 283" aria-hidden="true"><path fill="#ea4335" d="M119.553 134.916L1.06 259.061a32.14 32.14 0 0 0 47.062 19.071l133.327-75.934z"/><path fill="#fbbc04" d="M239.37 113.814L181.715 80.79l-64.898 56.95l65.162 64.28l57.216-32.67a31.345 31.345 0 0 0 0-55.537z"/><path fill="#4285f4" d="M1.06 23.487A30.6 30.6 0 0 0 0 31.61v219.327a32.3 32.3 0 0 0 1.06 8.124l122.555-120.966z"/><path fill="#34a853" d="m120.436 141.274l61.278-60.483L48.564 4.503A32.85 32.85 0 0 0 32.051 0C17.644-.028 4.978 9.534 1.06 23.399z"/></svg>'],['App Store','','Download on the','<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>']];
+document.getElementById('stores').innerHTML=STORES.map(([n,u,l,i])=>u?`<a class="store" href="${u}" target="_blank" rel="noopener">${i}<span><small>${l}</small><b>${n}</b></span></a>`:`<span class="store">${i}<span><small>Coming soon to</small><b>${n}</b></span></span>`).join('');
 
 const H=document.getElementById('home'),VIEWS={projects:document.getElementById('projectsView'),solie:document.getElementById('solieView'),menu:M,about:document.getElementById('aboutView'),pets:document.getElementById('petsView'),work:document.getElementById('work'),soon:SV,contact:CV},PR=document.getElementById('proj');
 let last='',gy=0,lastCat='';
