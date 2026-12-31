@@ -136,6 +136,13 @@ h1,h2{font:var(--disp);text-transform:uppercase;letter-spacing:.18em;margin:0}
 .facts dd{margin:0}
 .hero{display:block;width:100%;cursor:zoom-in}
 .hero img{display:block;width:100%;max-height:86svh;object-fit:cover;object-position:50% 40%}
+.hero[hidden]{display:none}
+.film{position:relative;aspect-ratio:16/9;cursor:default}
+.film button{display:block;width:100%;height:100%;cursor:pointer}
+.film img,.film iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
+.film svg{position:absolute;left:50%;top:50%;width:clamp(56px,7vw,96px);transform:translate(-50%,-50%);fill:rgba(7,8,11,.45);stroke:#fff;stroke-width:1.5;transition:fill .3s}
+.film path{fill:none;stroke-linejoin:round}
+.film button:hover svg,.film button:focus-visible svg{fill:rgba(7,8,11,.8)}
 .rows{display:grid;gap:14px;margin-top:28px}
 .row{display:grid;gap:14px}
 .row button{display:block;cursor:zoom-in;overflow:hidden;background:var(--panel);outline:1px solid var(--line);outline-offset:-1px}
@@ -145,7 +152,7 @@ h1,h2{font:var(--disp);text-transform:uppercase;letter-spacing:.18em;margin:0}
 .pnav a{font:var(--disp);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
 .pnav a:hover{color:var(--ink)}
 .phead.wide{grid-template-columns:minmax(0,1fr);gap:28px}
-.phead.wide>div{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:clamp(24px,4vw,56px);align-items:end}
+.phead.wide>div:first-child{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:clamp(24px,4vw,56px);align-items:end}
 .phead.wide h1{grid-column:1/-1}
 .phead.wide p{margin:0}
 .phead.wide .hero img{max-height:none}
@@ -265,7 +272,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hall-nav a{font:italic 400 18px "Cormorant Garamond",Georgia,serif;color:rgba(239,228,204,.7)}
 .hall-nav a:hover{color:var(--gold)}
 @media(max-width:860px){.grid,.pets{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.me{grid-template-columns:minmax(0,1fr)}.portrait{max-width:340px;order:-1}.phead,.phead.wide>div{grid-template-columns:minmax(0,1fr);row-gap:20px}.phead .hero{order:-1}.hero img{max-height:70svh}.skills{grid-template-columns:minmax(0,1fr)}.skills div{padding:18px 0 0}}
+@media(max-width:760px){.me{grid-template-columns:minmax(0,1fr)}.portrait{max-width:340px;order:-1}.phead,.phead.wide>div:first-child{grid-template-columns:minmax(0,1fr);row-gap:20px}.phead .hero{order:-1}.hero img{max-height:70svh}.skills{grid-template-columns:minmax(0,1fr)}.skills div{padding:18px 0 0}}
 @media(max-width:640px){.solids{grid-template-columns:minmax(0,1fr);gap:4px;align-content:center}.solids>.solid:nth-child(n){grid-column:auto}.solid{flex-direction:row;justify-content:flex-start;gap:24px;padding:14px 16px}.solid svg{width:84px}.solid>span{align-items:flex-start}}
 @media(max-width:600px){.grid,.pets{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)!important}.row button{aspect-ratio:auto!important}.row img{height:auto}.top{flex-wrap:wrap;row-gap:12px}.top nav{gap:16px;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.top nav a{flex:none;letter-spacing:.14em;font-size:11px}.top nav a.sep{margin-left:10px}.top nav a.sep::before{left:-14px}.menu-top{flex-direction:column;align-items:flex-start;gap:12px}.menu-top nav a{font-size:11px;letter-spacing:.16em}.wf::after{inset:-5px;--t:10px}}
 @media(prefers-reduced-motion:reduce){.view,.thumb img,.wf::after{transition:none}}
@@ -276,7 +283,7 @@ svg[data-solid]{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.42)) drop-shadow(
 @media(min-width:641px){.solid small{text-align:center}}
 /* game design: panoramic cards, first project full width, the rest in pairs */
 .grid.pano{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pano .card:first-child{grid-column:1/-1}
+.pano .card:first-child,.pano .card:last-child:nth-child(even){grid-column:1/-1}
 .pano .thumb{aspect-ratio:2.39}
 .app{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
 .app .shot{display:block;aspect-ratio:5/4;background:var(--panel)}
@@ -478,6 +485,7 @@ a.store:hover{background:none;color:var(--ink)}
         <dl class="facts" id="pFacts"></dl>
       </div>
       <button class="hero wf" type="button" data-n="1" id="pHero"></button>
+      <div class="hero wf film" id="pFilm" hidden></div>
     </div>
     <div class="rows" id="rows"></div>
     <nav class="pnav"><a href="#work" id="pBack">Back to gallery</a><a id="pNext" href="#work"></a></nav>
@@ -505,6 +513,11 @@ const PJ={
   rows:[[2],[3,4],[5,6],[7,8],[9,10],[11],[12,13],[14,15],[16,17],[18],[19,20]],
   rowCap:['The hall from the loading end','Vindicator · Avenger','Obliterator · Warbringer','Destructor · Striker','Annihilator II · PSS marking','Destructor, carbon fibre and straps','Destructor rack · Storage racks','Striker crates · Overhead crane','The blast door, before and during the alarm','The main hall, alarm on','Vindicator · Destructor, alarm on'],
   ratio:()=>2.39,wide:true},
+ 'temple-of-circadia':{t:'Temple of Circadia',kind:'3D animation',pre:'circadia',n:0,live:true,yt:'tG87i9XK05g',
+  desc:'A fan-made 3D animation inspired by John Petrucci\u2019s \u201cTemple of Circadia\u201d. The temple plays the song: its seven glowing strings follow the guitar solo note for note, the crown above it answers the drums, and the hieroglyphs carved into the stone are the song\u2019s own tablature.',
+  facts:[['Project','Music animation, non-commercial fan tribute'],['Work','Modelling, animation, lighting and rendering'],['Made with','Blender (Cycles)'],['Length','3:04'],['Music','\u201cTemple of Circadia\u201d by John Petrucci, with Dave LaRue and Mike Portnoy. All rights belong to the artist and his label.']],
+  alt:'Stone pyramid with glowing strings and a crown of rings in a desert oasis at dusk',
+  caps:{},rows:[],rowCap:[],ratio:()=>1.778,wide:true},
  'northern-cantilever-house':{t:'Northern Cantilever House',kind:'Residential',pre:'nch',n:20,
   desc:'A concrete house lifted into a snowed-in pine forest. The upper volume reaches out over its base, and inside, a double-height loft opens to the trees through slanted, black-framed glass.',
   facts:[['Project','Residential concept'],['Work','3D modelling and visualisation'],['Images','20']],
@@ -636,6 +649,7 @@ const PJ={
 };
 const works=[
  {t:'Missile City',c:'3D',sub:'Game environment',href:'#missile-city',img:'img/mcity-cover.webp'},
+ {t:'Temple of Circadia',c:'3D',sub:'3D animation',href:'#temple-of-circadia',img:'img/circadia-card.webp'},
  {t:'Northern Cantilever House',c:'3D',sub:'Residential',href:'#northern-cantilever-house',img:'img/nch-cover.webp'},
  {t:'Pilates by Revo Fitness',c:'3D',sub:'Commercial',href:'#revo-fitness',img:'img/revo-cover.webp'},
  {t:'RemotEnergy',c:'3D',sub:'Commercial',href:'#remotenergy',img:'img/re-cover.webp'},
@@ -697,7 +711,7 @@ const works=[
 const G=document.getElementById('grid');
 const escW=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const CATS={commercial:{t:'Commercial',d:'Studios, showrooms and brand spaces, designed and rendered for clients.'},design:{t:'Design',d:'Houses, interiors and furniture, from concept to finished renders.'},art:{t:'Art',d:'Personal work: imagined rooms, music sets, objects and series.'},games:{t:'Game design',d:'Levels, environments and assets for game worlds.',pano:true},work:{t:'All work',d:'Every 3D project, commercial, residential and personal.'}};
-const CAT_OF={'#missile-city':'games','#revo-fitness':'commercial','#remotenergy':'commercial','#northern-cantilever-house':'design','#house-in-raanana':'design','#steel-frame-desk':'design','#rise-office':'commercial','#car-showcase':'commercial','#sea-tower':'design','#hillside-house':'design','#catwalk-living-room':'design','#ring-pendants':'design','#loft-interiors':'design','#desert-music-room':'design','#light-chambers':'art','#ocean-outposts':'art','#dark-halls':'art','#sun-pyramid':'art','#moon-walk':'art','#survive-medal':'art','#snare-drum':'commercial','#palm-courtyard-house':'design','#white-pool-house':'design','#ganesha-courtyard-house':'design','#home-bar':'design','#star-bridge':'art','#light-pillar':'art','#monolith':'art','#sea-bunker':'design','#vault-house':'design','#slanted-window-loft':'design','#linen-bedroom':'design','#framed-rooms':'design','#concrete-living-room':'design','#courtyard-dining-room':'design','#mountain-pool-house':'design','#cat-temple':'design','#gaming-desk':'design','#amar-rooms':'design','#kitchen-bar':'design','#gallery-hall':'commercial','#joystick-mount':'commercial','#motorbike-snow':'commercial','#suv-road':'commercial','#missiles':'commercial','#pill-packaging':'commercial','#logo-renders':'commercial','#lantern-columns':'commercial','#sad-puzzle':'art','#inverted-light':'art','#concrete-voids':'art','#lava-island-tower':'art'};
+const CAT_OF={'#missile-city':'games','#temple-of-circadia':'games','#revo-fitness':'commercial','#remotenergy':'commercial','#northern-cantilever-house':'design','#house-in-raanana':'design','#steel-frame-desk':'design','#rise-office':'commercial','#car-showcase':'commercial','#sea-tower':'design','#hillside-house':'design','#catwalk-living-room':'design','#ring-pendants':'design','#loft-interiors':'design','#desert-music-room':'design','#light-chambers':'art','#ocean-outposts':'art','#dark-halls':'art','#sun-pyramid':'art','#moon-walk':'art','#survive-medal':'art','#snare-drum':'commercial','#palm-courtyard-house':'design','#white-pool-house':'design','#ganesha-courtyard-house':'design','#home-bar':'design','#star-bridge':'art','#light-pillar':'art','#monolith':'art','#sea-bunker':'design','#vault-house':'design','#slanted-window-loft':'design','#linen-bedroom':'design','#framed-rooms':'design','#concrete-living-room':'design','#courtyard-dining-room':'design','#mountain-pool-house':'design','#cat-temple':'design','#gaming-desk':'design','#amar-rooms':'design','#kitchen-bar':'design','#gallery-hall':'commercial','#joystick-mount':'commercial','#motorbike-snow':'commercial','#suv-road':'commercial','#missiles':'commercial','#pill-packaging':'commercial','#logo-renders':'commercial','#lantern-columns':'commercial','#sad-puzzle':'art','#inverted-light':'art','#concrete-voids':'art','#lava-island-tower':'art'};
 works.forEach(w=>w.cat=CAT_OF[w.href]||'art');
 /* EMPTY: gallery shows empty frames while the work is being sorted; set false to bring the projects back.
    Projects with live:true in PJ are shown either way */
@@ -776,10 +790,14 @@ const renderProj=k=>{cp=PJ[k];const $=id=>document.getElementById(id);
  $('pTitle').textContent=cp.t;$('pDesc').textContent=cp.desc;document.title=cp.t+' | Itamar Tadmor';
  $('pFacts').innerHTML=cp.facts.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('');
  document.querySelector('.phead').classList.toggle('wide',!!cp.wide);
- $('pHero').innerHTML=`<img src="${src(1)}" alt="${esc(cp.alt)}">`;
+ $('pHero').hidden=!!cp.yt;$('pFilm').hidden=!cp.yt;$('pHero').innerHTML=cp.yt?'':`<img src="${src(1)}" alt="${esc(cp.alt)}">`;
+ $('pFilm').innerHTML=cp.yt?`<button type="button" aria-label="Play ${esc(cp.t)}"><img src="img/${cp.pre}-cover.webp" alt="${esc(cp.alt)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><path d="M40 30L72 50L40 70Z"/></svg></button>`:'';
  $('rows').innerHTML=cp.rows.map((r,j)=>`<div class="row" style="grid-template-columns:${r.map(n=>cp.ratio(n).toFixed(3)+'fr').join(' ')}">${r.map(n=>`<button type="button" data-n="${n}" style="aspect-ratio:${cp.ratio(n).toFixed(3)}"><img src="${src(n)}" alt="${esc(cp.caps[n])}" loading="lazy"></button>`).join('')}</div><p class="cap">${esc(cp.rowCap[j])}</p>`).join('');
  const ks=keys.filter(shown),nk=ks[(ks.indexOf(k)+1)%ks.length];$('pNext').hidden=nk===k;$('pNext').href='#'+nk;$('pNext').textContent='Next: '+PJ[nk].t};
 
+/* YouTube loads only after a click on the cover; route() empties the frame so the sound stops on leaving */
+const film=document.getElementById('pFilm');
+film.addEventListener('click',()=>{if(cp.yt&&!film.querySelector('iframe')){film.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${cp.yt}?autoplay=1&rel=0&playsinline=1" title="${esc(cp.t)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;film.firstChild.focus()}});
 const box=document.getElementById('box'),bArt=document.getElementById('boxArt'),bCap=document.getElementById('boxCap'),pv=document.getElementById('prev'),nx=document.getElementById('next');
 let cn=0;
 const show=n=>{cn=(n+cp.n-1)%cp.n+1;bArt.innerHTML=`<img src="${cp.k4?src(cn).replace('.webp','-4k.webp'):src(cn)}" alt="${esc(cp.caps[cn])}">`;bCap.textContent=cp.n<2?cp.caps[cn]:`${cp.caps[cn]}  ${cn} / ${cp.n}`;pv.hidden=nx.hidden=cp.n<2;box.hidden=false};
@@ -796,7 +814,7 @@ const H=document.getElementById('home'),VIEWS={projects:document.getElementById(
 let last='',gy=0,lastCat='';
 const navs=[...document.querySelectorAll('.top nav a')],back=document.getElementById('pBack');
 const route=()=>{let h=location.hash.slice(1);if(PJ[h]&&!shown(h)){location.replace('#'+((works.find(w=>w.href==='#'+h)||{}).cat||'work'));return}const SOON={},isS=!!SOON[h],isP=!!PJ[h],isG=!!CATS[h]&&!isS;
- if(isS){const[k,n]=SOON[h];soonO.d=SOL[k];soonO.svg.innerHTML=soonO.d.e.map(()=>'<line/>').join('');soonO.ls=[...soonO.svg.children];drawSolid(soonO);document.getElementById('soonTitle').textContent=CATS[h].t;document.getElementById('soonNote').textContent=n}box.hidden=true;if(CATS[last])gy=VIEWS.work.scrollTop;
+ if(isS){const[k,n]=SOON[h];soonO.d=SOL[k];soonO.svg.innerHTML=soonO.d.e.map(()=>'<line/>').join('');soonO.ls=[...soonO.svg.children];drawSolid(soonO);document.getElementById('soonTitle').textContent=CATS[h].t;document.getElementById('soonNote').textContent=n}box.hidden=true;film.innerHTML='';if(CATS[last])gy=VIEWS.work.scrollTop;
  if(isP)renderProj(h);else document.title=isS?CATS[h].t+' | Coming soon | Itamar Tadmor':isG?CATS[h].t+' | Itamar Tadmor':h==='about'?'About me | Itamar Tadmor':h==='pets'?'About my pets | Itamar Tadmor':h==='contact'?'Contact | Itamar Tadmor':h==='projects'?'Projects | Itamar Tadmor':h==='solie'?'Solie | Itamar Tadmor':'Itamar Tadmor';
  if(isG)renderGrid(h);
  const cat=isP?(works.find(w=>w.href==='#'+h)||{}).cat:h;if(isP&&cat){const bc=SOON[cat]?'work':cat;back.href='#'+bc;back.textContent='Back to '+CATS[bc].t}
