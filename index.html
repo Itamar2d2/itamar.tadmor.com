@@ -285,6 +285,9 @@ svg[data-solid]{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.42)) drop-shadow(
 .grid.pano{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pano .card:first-child,.pano .card:last-child:nth-child(even){grid-column:1/-1}
 .pano .thumb{aspect-ratio:2.39}
+.grid.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.grid.duo{grid-template-columns:minmax(0,1fr)}}
+.duo .thumb{aspect-ratio:16/9}
 .app{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
 .app .shot{display:block;aspect-ratio:5/4;background:var(--panel)}
 .app .shot img{display:block;width:100%;height:100%;object-fit:cover}
@@ -654,8 +657,8 @@ const PJ={
 };
 const works=[
  {t:'Missile City',c:'3D',sub:'Game environment',href:'#missile-city',img:'img/mcity-cover.webp'},
- {t:'Temple of Circadia',c:'3D',sub:'3D animation',href:'#temple-of-circadia',img:'img/circadia-card.webp'},
- {t:'The Eternal Key',c:'3D',sub:'3D animation',href:'#the-eternal-key',img:'img/eternal-key-card.webp'},
+ {t:'Temple of Circadia',c:'3D',sub:'3D animation',href:'#temple-of-circadia',img:'img/circadia-cover.webp'},
+ {t:'The Eternal Key',c:'3D',sub:'3D animation',href:'#the-eternal-key',img:'img/eternal-key-cover.webp'},
  {t:'Northern Cantilever House',c:'3D',sub:'Residential',href:'#northern-cantilever-house',img:'img/nch-cover.webp'},
  {t:'Pilates by Revo Fitness',c:'3D',sub:'Commercial',href:'#revo-fitness',img:'img/revo-cover.webp'},
  {t:'RemotEnergy',c:'3D',sub:'Commercial',href:'#remotenergy',img:'img/re-cover.webp'},
@@ -717,13 +720,13 @@ const works=[
 const G=document.getElementById('grid');
 const escW=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const CATS={commercial:{t:'Commercial',d:'Studios, showrooms and brand spaces, designed and rendered for clients.'},design:{t:'Design',d:'Houses, interiors and furniture, from concept to finished renders.'},art:{t:'Art',d:'Personal work: imagined rooms, music sets, objects and series.'},games:{t:'Game design',d:'Levels, environments and assets for game worlds.',pano:true},work:{t:'All work',d:'Every 3D project, commercial, residential and personal.'}};
-const CAT_OF={'#missile-city':'games','#temple-of-circadia':'games','#the-eternal-key':'games','#revo-fitness':'commercial','#remotenergy':'commercial','#northern-cantilever-house':'design','#house-in-raanana':'design','#steel-frame-desk':'design','#rise-office':'commercial','#car-showcase':'commercial','#sea-tower':'design','#hillside-house':'design','#catwalk-living-room':'design','#ring-pendants':'design','#loft-interiors':'design','#desert-music-room':'design','#light-chambers':'art','#ocean-outposts':'art','#dark-halls':'art','#sun-pyramid':'art','#moon-walk':'art','#survive-medal':'art','#snare-drum':'commercial','#palm-courtyard-house':'design','#white-pool-house':'design','#ganesha-courtyard-house':'design','#home-bar':'design','#star-bridge':'art','#light-pillar':'art','#monolith':'art','#sea-bunker':'design','#vault-house':'design','#slanted-window-loft':'design','#linen-bedroom':'design','#framed-rooms':'design','#concrete-living-room':'design','#courtyard-dining-room':'design','#mountain-pool-house':'design','#cat-temple':'design','#gaming-desk':'design','#amar-rooms':'design','#kitchen-bar':'design','#gallery-hall':'commercial','#joystick-mount':'commercial','#motorbike-snow':'commercial','#suv-road':'commercial','#missiles':'commercial','#pill-packaging':'commercial','#logo-renders':'commercial','#lantern-columns':'commercial','#sad-puzzle':'art','#inverted-light':'art','#concrete-voids':'art','#lava-island-tower':'art'};
+const CAT_OF={'#missile-city':'games','#temple-of-circadia':'art','#the-eternal-key':'art','#revo-fitness':'commercial','#remotenergy':'commercial','#northern-cantilever-house':'design','#house-in-raanana':'design','#steel-frame-desk':'design','#rise-office':'commercial','#car-showcase':'commercial','#sea-tower':'design','#hillside-house':'design','#catwalk-living-room':'design','#ring-pendants':'design','#loft-interiors':'design','#desert-music-room':'design','#light-chambers':'art','#ocean-outposts':'art','#dark-halls':'art','#sun-pyramid':'art','#moon-walk':'art','#survive-medal':'art','#snare-drum':'commercial','#palm-courtyard-house':'design','#white-pool-house':'design','#ganesha-courtyard-house':'design','#home-bar':'design','#star-bridge':'art','#light-pillar':'art','#monolith':'art','#sea-bunker':'design','#vault-house':'design','#slanted-window-loft':'design','#linen-bedroom':'design','#framed-rooms':'design','#concrete-living-room':'design','#courtyard-dining-room':'design','#mountain-pool-house':'design','#cat-temple':'design','#gaming-desk':'design','#amar-rooms':'design','#kitchen-bar':'design','#gallery-hall':'commercial','#joystick-mount':'commercial','#motorbike-snow':'commercial','#suv-road':'commercial','#missiles':'commercial','#pill-packaging':'commercial','#logo-renders':'commercial','#lantern-columns':'commercial','#sad-puzzle':'art','#inverted-light':'art','#concrete-voids':'art','#lava-island-tower':'art'};
 works.forEach(w=>w.cat=CAT_OF[w.href]||'art');
 /* EMPTY: gallery shows empty frames while the work is being sorted; set false to bring the projects back.
    Projects with live:true in PJ are shown either way */
 const EMPTY=true;
 const shown=k=>!!PJ[k]&&(!EMPTY||!!PJ[k].live);
-const renderGrid=c=>{const list=works.filter(w=>(c==='work'||w.cat===c)&&shown(w.href.slice(1)));G.classList.toggle('pano',!!CATS[c].pano);document.getElementById('gTitle').textContent=CATS[c].t;document.getElementById('gLede').textContent=CATS[c].d;
+const renderGrid=c=>{const list=works.filter(w=>(c==='work'||w.cat===c)&&shown(w.href.slice(1)));G.classList.toggle('pano',!!CATS[c].pano);G.classList.toggle('duo',EMPTY&&c==='art');document.getElementById('gTitle').textContent=CATS[c].t;document.getElementById('gLede').textContent=CATS[c].d;
  if(EMPTY&&(c==='work'||!list.length)){G.innerHTML=Array(c==='work'?9:6).fill('<div class="card empty" aria-hidden="true"><div class="thumb wf"><div></div></div><div class="meta"><i></i></div></div>').join('');return}
  G.innerHTML=list.map(w=>`<a class="card" href="${w.href}"><div class="thumb wf"><div><img src="${w.img}" alt="" loading="lazy"></div></div><div class="meta"><b>${escW(w.t)}</b><span>${escW(w.sub)}</span></div></a>`).join('')};
 
@@ -799,7 +802,7 @@ const renderProj=k=>{cp=PJ[k];const $=id=>document.getElementById(id);
  $('pHero').hidden=!!cp.yt;$('pFilm').hidden=!cp.yt;$('pHero').innerHTML=cp.yt?'':`<img src="${src(1)}" alt="${esc(cp.alt)}">`;
  $('pFilm').innerHTML=cp.yt?`<button type="button" aria-label="Play ${esc(cp.t)}"><img src="img/${cp.pre}-cover.webp" alt="${esc(cp.alt)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><path d="M40 30L72 50L40 70Z"/></svg></button>`:'';
  $('rows').innerHTML=cp.rows.map((r,j)=>`<div class="row" style="grid-template-columns:${r.map(n=>cp.ratio(n).toFixed(3)+'fr').join(' ')}">${r.map(n=>`<button type="button" data-n="${n}" style="aspect-ratio:${cp.ratio(n).toFixed(3)}"><img src="${src(n)}" alt="${esc(cp.caps[n])}" loading="lazy"></button>`).join('')}</div><p class="cap">${esc(cp.rowCap[j])}</p>`).join('');
- const ks=keys.filter(shown),nk=ks[(ks.indexOf(k)+1)%ks.length];$('pNext').hidden=nk===k;$('pNext').href='#'+nk;$('pNext').textContent='Next: '+PJ[nk].t};
+ const ct=q=>CAT_OF['#'+q]||'art',ks=keys.filter(q=>shown(q)&&ct(q)===ct(k)),nk=ks[(ks.indexOf(k)+1)%ks.length];$('pNext').hidden=nk===k;$('pNext').href='#'+nk;$('pNext').textContent='Next: '+PJ[nk].t};
 
 /* YouTube loads only after a click on the cover; route() empties the frame so the sound stops on leaving */
 const film=document.getElementById('pFilm');
