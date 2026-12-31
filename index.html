@@ -327,6 +327,41 @@ a.store:hover{background:none;color:var(--ink)}
 @media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr);gap:44px}.steps .phone{max-width:260px;margin:0 auto}.store{flex:1 1 160px;min-width:0;padding:10px 14px;gap:12px}}
 /* phones: two columns, model above its name */
 @media(max-width:640px){.solids{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;padding-inline:10px}.solids>.solid:nth-child(n){grid-column:auto;flex-direction:column;justify-content:flex-start;align-items:center;gap:8px;padding:10px 4px 12px}.solids>.solid svg{width:min(27vw,13.5vh,112px)}.solids>.solid>span{align-items:center;text-align:center}.solids>.solid .caps{font-size:12.5px;letter-spacing:.18em;padding-left:.18em}.solids>.solid small{font-size:12px;text-align:center;text-wrap:balance}}
+/* menu: objects standing on the floor */
+@media(min-height:500px){
+#menu .floor{left:-150%;right:-150%;height:400%;opacity:.7;transform:perspective(160vh) rotateX(55deg);-webkit-mask:linear-gradient(to top,#000 8%,transparent 92%);mask:linear-gradient(to top,#000 8%,transparent 92%)}
+#menu .solids{position:absolute;inset:0;display:block;max-width:none;margin:0;padding:0;--u:min(1vw,1.65vh)}
+#menu .solids>.solid:nth-child(n){position:absolute;left:var(--x);bottom:var(--y);z-index:var(--z);transform:translateX(-50%);flex-direction:column;align-items:center;gap:0;padding:0}
+#menu .solids>.solid svg{width:calc(var(--s)*var(--u));margin-top:calc(var(--s)*var(--u)*var(--e)*-1);margin-bottom:calc(12px - var(--s)*var(--u)*var(--e));background:radial-gradient(closest-side,rgba(190,205,255,var(--g,.13)),transparent) 50% calc(100% - var(--s)*var(--u)*(var(--e) - .06))/84% 14% no-repeat}
+#menu .solids>.solid:not(:focus-visible)::after{display:none}
+#menu .solids>.solid:is(:hover,:focus-visible) svg{--g:.34}
+#menu .solids>.solid>span{align-items:center;gap:5px;text-align:center}
+#menu .solids>.solid .caps{font-size:clamp(11px,calc(9px + var(--s)*.26px),16px);white-space:nowrap}
+#menu .solids>.solid small{font-size:12.5px;white-space:nowrap}
+#menu .solids>.solid:nth-child(n+6) small{display:none}
+#menu .solid:nth-child(1){--x:17%;--y:7%;--s:27;--z:5;--e:0.06}
+#menu .solid:nth-child(2){--x:44%;--y:17%;--s:22;--z:4;--e:0.12}
+#menu .solid:nth-child(3){--x:31%;--y:49%;--s:16;--z:2;--e:0.14}
+#menu .solid:nth-child(4){--x:80%;--y:7%;--s:27;--z:5;--e:0.27}
+#menu .solid:nth-child(5){--x:64%;--y:38%;--s:18;--z:3;--e:0.08}
+#menu .solid:nth-child(6){--x:49%;--y:62%;--s:11;--z:1;--e:0.07}
+#menu .solid:nth-child(7){--x:78%;--y:60%;--s:11;--z:1;--e:0.07}
+#menu .solid:nth-child(8){--x:91%;--y:50%;--s:12;--z:1;--e:0.2}
+}
+@media(min-height:500px) and (max-width:640px){
+#menu .solids{--u:min(1vw,.52vh)}
+#menu .solids>.solid small{display:none}
+#menu .solids>.solid .caps{font-size:clamp(11px,calc(7px + var(--s)*.14px),13.5px);letter-spacing:.14em;padding-left:.14em}
+#menu .solid:nth-child(1){--x:27%;--y:4%;--s:50}
+#menu .solid:nth-child(2){--x:74%;--y:13%;--s:44}
+#menu .solid:nth-child(3){--x:26%;--y:35%;--s:37}
+#menu .solid:nth-child(4){--x:72%;--y:41%;--s:38}
+#menu .solid:nth-child(5){--x:44%;--y:58%;--s:29}
+#menu .solid:nth-child(6){--x:16%;--y:67%;--s:22}
+#menu .solid:nth-child(7){--x:79%;--y:66%;--s:23}
+#menu .solid:nth-child(8){--x:46%;--y:77%;--s:20}
+}
+/* end menu floor */
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
