@@ -219,22 +219,24 @@ h1,h2{font:var(--disp);text-transform:uppercase;letter-spacing:.18em;margin:0}
 .deco-sec i{flex:1;height:1px;background:var(--g2);position:relative}
 .deco-sec i::after{content:"";position:absolute;top:-4px;height:9px;width:9px;transform:rotate(45deg);border:1px solid var(--g);background:#0a0908}
 .deco-sec i:first-child::after{right:0}.deco-sec i:last-child::after{left:0}
-.deco-do{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
-.deco-do a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:34px 24px 28px;border:1px solid var(--g2);color:var(--g);transition:border-color .3s,background .3s}
+.deco-do{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.deco-do a{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:26px;row-gap:8px;align-items:start;padding:28px 32px 26px;border:1px solid var(--g2);color:var(--g);transition:border-color .3s,background .3s}
+/* five categories: the last one closes the grid across both columns */
+.deco-do a:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - clamp(6px,1vw,12px));justify-self:center}
 .deco-do a::before{content:"";position:absolute;inset:6px;border:1px solid rgba(212,176,106,.14);pointer-events:none}
 .deco-do a:hover,.deco-do a:focus-visible{border-color:var(--g);background:rgba(212,176,106,.04)}
-.deco-do svg{width:110px;aspect-ratio:1;overflow:visible}
+.deco-do svg{width:92px;aspect-ratio:1;overflow:visible;grid-row:1/-1;align-self:center}
 .deco-do svg path{stroke:currentColor}
 .deco-do b{font:400 20px "Poiret One","Segoe UI Light","Segoe UI",system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--pearl)}
-.deco-do span{font-size:15px;color:rgba(236,230,218,.72)}
-.deco-do em{font:400 11px "Josefin Sans",sans-serif;letter-spacing:.34em;text-transform:uppercase;font-style:normal;margin-top:auto;padding-top:8px}
+.deco-do span{text-wrap:balance;font-size:15px;color:rgba(236,230,218,.72)}
+.deco-do em{font:400 11px "Josefin Sans",sans-serif;letter-spacing:.34em;text-transform:uppercase;font-style:normal;padding-top:6px}
 .deco-note{font-size:13px;color:rgba(236,230,218,.5);margin:28px 0 0;text-align:center}
 .deco-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:48px;padding-top:24px;border-top:1px solid var(--g2)}
 .deco-nav a{font:400 12px "Josefin Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(236,230,218,.7)}
 .deco-nav a:hover{color:var(--g)}
 .mini{width:56px;opacity:.8}
 @media(max-width:860px){.deco-hero{grid-template-columns:minmax(0,1fr)}.deco-photo{max-width:380px}}
-@media(max-width:760px){.deco-do{grid-template-columns:minmax(0,1fr)}.deco-do a{flex-direction:row;flex-wrap:wrap;text-align:left;justify-content:flex-start}.deco-do svg{width:64px}.mini{display:none}}
+@media(max-width:760px){.deco-do a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:20px 14px 20px}.deco-do svg{width:76px;align-self:center}.deco-do b{font-size:16px;letter-spacing:.12em}.deco-do span{font-size:14px;line-height:1.45}.deco-do em{margin-top:auto;letter-spacing:.22em}.deco-do a:last-child:nth-child(odd){width:auto;justify-self:stretch}.mini{display:none}}
 /* About my pets: a museum hall, its own classical language */
 #petsView{--gold:#c9a45c;--gold2:#8a6a2e;--cream:#efe4cc;background:#2a0d12 radial-gradient(120% 70% at 50% 0%,#4a1820 0%,#2a0d12 55%,#180709 100%)}
 #petsView .top{background:color-mix(in srgb,#1d080b 88%,transparent);border-bottom-color:rgba(201,164,92,.25)}
@@ -402,6 +404,8 @@ a.store:hover{background:none;color:var(--ink)}
       <a href="#commercial"><svg viewBox="-110 -110 220 220" data-solid="tower" aria-hidden="true"></svg><b>Commercial</b><span>Studios, showrooms and brand spaces, rendered for clients before they are built.</span><em>View work</em></a>
       <a href="#design"><svg viewBox="-110 -110 220 220" data-solid="chair" aria-hidden="true"></svg><b>Design</b><span>Houses, interiors and furniture, from first sketch to final render.</span><em>View work</em></a>
       <a href="#art"><svg viewBox="-110 -110 220 220" data-solid="frame" aria-hidden="true"></svg><b>Art</b><span>Personal work: imagined rooms, music sets and series made just for me.</span><em>View work</em></a>
+      <a href="#games"><svg viewBox="-110 -110 220 220" data-solid="pad" aria-hidden="true"></svg><b>Game design</b><span>Levels, environments and assets, built for game worlds.</span><em>View work</em></a>
+      <a href="#projects"><svg viewBox="-110 -110 220 220" data-solid="bulb" aria-hidden="true"></svg><b>Projects</b><span>Things I build beyond the renders, starting with Solie, my own app.</span><em>View projects</em></a>
     </div>
     <nav class="deco-nav"><a href="#menu">Back to start</a><svg class="mini" viewBox="0 0 200 102" aria-hidden="true"><line x1="100" y1="100" x2="4.0" y2="100.0"/><line x1="100" y1="100" x2="11.3" y2="63.3"/><line x1="100" y1="100" x2="32.1" y2="32.1"/><line x1="100" y1="100" x2="63.3" y2="11.3"/><line x1="100" y1="100" x2="100.0" y2="4.0"/><line x1="100" y1="100" x2="136.7" y2="11.3"/><line x1="100" y1="100" x2="167.9" y2="32.1"/><line x1="100" y1="100" x2="188.7" y2="63.3"/><line x1="100" y1="100" x2="196.0" y2="100.0"/><path d="M50 100A50 50 0 0 1 150 100"/><line x1="0" y1="100" x2="200" y2="100"/></svg><a href="#pets">Next: About my pets</a></nav>
   </div>
