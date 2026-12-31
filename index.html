@@ -293,6 +293,9 @@ svg[data-solid]{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.42)) drop-shadow(
 .app{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
 .app .shot{display:block;aspect-ratio:5/4;background:var(--panel)}
 .app .shot img{display:block;width:100%;height:100%;object-fit:cover}
+.app+.app{margin-top:clamp(56px,8vw,104px)}
+.sol-hero.site{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.site .shot,.site .shot img,.screen{display:block;width:100%;height:auto}
 .app h2{font-size:clamp(26px,3.4vw,44px)}
 .app .kind{color:var(--soft);font-size:14px;margin:8px 0 20px}
 .app p{max-width:46ch;color:#c9ccd3;margin:0 0 28px}
@@ -322,7 +325,7 @@ a.store:hover{background:none;color:var(--ink)}
 .steps b{display:block;font:var(--disp);font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
 .sol-note{color:var(--soft);font-size:14px;margin:clamp(40px,6vw,72px) 0 0;padding-top:24px;border-top:1px solid var(--line)}
 @media(max-width:1200px) and (min-width:601px){.top{flex-wrap:wrap;row-gap:12px}.top nav{width:100%;overflow-x:auto;scrollbar-width:none;gap:clamp(14px,2.4vw,24px)}.top nav a{flex:none;letter-spacing:.14em;font-size:11px}}
-@media(max-width:760px){.app,.sol-hero{grid-template-columns:minmax(0,1fr)}.sol-hero .phone{max-width:260px}}
+@media(max-width:760px){.app,.sol-hero,.sol-hero.site{grid-template-columns:minmax(0,1fr)}.sol-hero .phone{max-width:260px}}
 @media(max-width:640px){.solids{grid-template-columns:minmax(0,1fr)}.solids>.solid:nth-child(n){grid-column:auto}}
 @media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr);gap:44px}.steps .phone{max-width:260px;margin:0 auto}.store{flex:1 1 160px;min-width:0;padding:10px 14px;gap:12px}}
 /* phones: two columns, model above its name */
@@ -440,7 +443,7 @@ a.store:hover{background:none;color:var(--ink)}
       <a href="#design"><svg viewBox="-110 -110 220 220" data-solid="chair" aria-hidden="true"></svg><b>Design</b><span>Houses, interiors and furniture, from first sketch to final render.</span><em>View work</em></a>
       <a href="#art"><svg viewBox="-110 -110 220 220" data-solid="frame" aria-hidden="true"></svg><b>Art</b><span>Personal work: imagined rooms, music sets and series made just for me.</span><em>View work</em></a>
       <a href="#games"><svg viewBox="-110 -110 220 220" data-solid="pad" aria-hidden="true"></svg><b>Game design</b><span>Levels, environments and assets, built for game worlds.</span><em>View work</em></a>
-      <a href="#projects"><svg viewBox="-110 -110 220 220" data-solid="bulb" aria-hidden="true"></svg><b>Projects</b><span>Things I build beyond the renders, starting with Solie, my own app.</span><em>View projects</em></a>
+      <a href="#projects"><svg viewBox="-110 -110 220 220" data-solid="bulb" aria-hidden="true"></svg><b>Projects</b><span>Things I build beyond the renders: the Solie app and the WhichSide site.</span><em>View projects</em></a>
     </div>
     <nav class="deco-nav"><a href="#menu">Back to start</a><svg class="mini" viewBox="0 0 200 102" aria-hidden="true"><line x1="100" y1="100" x2="4.0" y2="100.0"/><line x1="100" y1="100" x2="11.3" y2="63.3"/><line x1="100" y1="100" x2="32.1" y2="32.1"/><line x1="100" y1="100" x2="63.3" y2="11.3"/><line x1="100" y1="100" x2="100.0" y2="4.0"/><line x1="100" y1="100" x2="136.7" y2="11.3"/><line x1="100" y1="100" x2="167.9" y2="32.1"/><line x1="100" y1="100" x2="188.7" y2="63.3"/><line x1="100" y1="100" x2="196.0" y2="100.0"/><path d="M50 100A50 50 0 0 1 150 100"/><line x1="0" y1="100" x2="200" y2="100"/></svg><a href="#pets">Next: About my pets</a></nav>
   </div>
@@ -479,6 +482,15 @@ a.store:hover{background:none;color:var(--ink)}
         <a class="more" href="#solie">View project</a>
       </div>
     </article>
+    <article class="app">
+      <a class="shot wf" href="#whichside" aria-label="WhichSide"><img src="img/whichside-cover.webp" width="1400" height="1120" loading="lazy" alt="WhichSide home page with the count of names on each side and a search box"></a>
+      <div>
+        <h2>WhichSide</h2>
+        <p class="kind">Website, Hebrew and English</p>
+        <p>A searchable database of public figures who took a public stand on Israel and the Palestinians, with a source for every name.</p>
+        <a class="more" href="#whichside">View project</a>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -506,6 +518,33 @@ a.store:hover{background:none;color:var(--ink)}
       <figure><img class="phone" src="img/solie-help.webp" width="720" height="1560" loading="lazy" alt="Get help now screen with Israeli helplines"><figcaption><b>Reach a person</b>One button leads to Israeli helplines, for the moments when a message is not enough.</figcaption></figure>
     </div>
     <p class="sol-note">Solie is not a substitute for professional care, diagnosis or medical advice. For ages 18 and up. <a class="ul" href="/solie/privacy/">Privacy policy</a></p>
+    <nav class="pnav"><a href="#projects">Back to projects</a></nav>
+  </div>
+</section>
+
+<section id="whichsideView" class="view off" aria-label="WhichSide">
+  <header class="top"><a class="brand" href="#menu">Itamar Tadmor</a><nav><a href="#commercial">Commercial</a><a href="#design">Design</a><a href="#art">Art</a><a href="#games">Game design</a><a href="#projects">Projects</a><a href="#about" class=sep>About me</a><a href="#pets">About my pets</a><a href="#contact">Contact</a></nav></header>
+  <div class="wrap">
+    <div class="sol-hero site">
+      <div>
+        <div class="sol-name"><h1>WhichSide</h1></div>
+        <p class="lead">I got tired of guessing.</p>
+        <p class="txt">After October 7 I wanted one place that showed which artists, athletes and other public figures had spoken or acted for either side, with proof for every name. I couldn’t find one, so I built it. The site doesn’t tell anyone what to do. It gives the information, and you decide who to support.</p>
+        <div class="stores"><a class="store" href="https://whichside.info/?lang=en" target="_blank" rel="noopener"><span><small>Visit the site</small><b>whichside.info</b></span></a></div>
+        <dl class="facts">
+          <dt>Database</dt><dd>More than 2,200 names, each with a source</dd>
+          <dt>Scale</dt><dd>Three levels on each side, based on the strongest public act on record</dd>
+          <dt>Language</dt><dd>Hebrew and English</dd>
+        </dl>
+      </div>
+      <a class="shot wf" href="https://whichside.info/?lang=en" target="_blank" rel="noopener" aria-label="Open whichside.info"><img src="img/whichside-cover.webp" width="1400" height="1120" alt="WhichSide home page with the count of names on each side and a search box"></a>
+    </div>
+    <h2 class="sec">What’s inside</h2>
+    <div class="steps">
+      <figure><img class="screen" src="img/whichside-map.webp" width="1240" height="664" loading="lazy" alt="World map colored by each country’s position"><figcaption><b>Countries</b>Official positions since October 2023: UN votes, recognition, embargoes and embassies.</figcaption></figure>
+      <figure><img class="screen" src="img/whichside-networks.webp" width="1240" height="664" loading="lazy" alt="Bars comparing both sides on Instagram, TikTok, YouTube and streaming"><figcaption><b>Networks</b>How the two sides compare on each social network, and how many followers they reach.</figcaption></figure>
+      <figure><img class="screen" src="img/whichside-timeline.webp" width="1240" height="664" loading="lazy" alt="Bar chart of statements per quarter"><figcaption><b>Timeline</b>When people spoke out, quarter by quarter.</figcaption></figure>
+    </div>
     <nav class="pnav"><a href="#projects">Back to projects</a></nav>
   </div>
 </section>
@@ -850,15 +889,15 @@ addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='Escape')box.hidd
 const STORES=[['Google Play','','Get it on','<svg viewBox="0 0 256 283" aria-hidden="true"><path fill="#ea4335" d="M119.553 134.916L1.06 259.061a32.14 32.14 0 0 0 47.062 19.071l133.327-75.934z"/><path fill="#fbbc04" d="M239.37 113.814L181.715 80.79l-64.898 56.95l65.162 64.28l57.216-32.67a31.345 31.345 0 0 0 0-55.537z"/><path fill="#4285f4" d="M1.06 23.487A30.6 30.6 0 0 0 0 31.61v219.327a32.3 32.3 0 0 0 1.06 8.124l122.555-120.966z"/><path fill="#34a853" d="m120.436 141.274l61.278-60.483L48.564 4.503A32.85 32.85 0 0 0 32.051 0C17.644-.028 4.978 9.534 1.06 23.399z"/></svg>'],['App Store','','Download on the','<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>']];
 document.getElementById('stores').innerHTML=STORES.map(([n,u,l,i])=>u?`<a class="store" href="${u}" target="_blank" rel="noopener">${i}<span><small>${l}</small><b>${n}</b></span></a>`:`<span class="store">${i}<span><small>Coming soon to</small><b>${n}</b></span></span>`).join('');
 
-const H=document.getElementById('home'),VIEWS={projects:document.getElementById('projectsView'),solie:document.getElementById('solieView'),menu:M,about:document.getElementById('aboutView'),pets:document.getElementById('petsView'),work:document.getElementById('work'),soon:SV,contact:CV},PR=document.getElementById('proj');
+const H=document.getElementById('home'),VIEWS={projects:document.getElementById('projectsView'),solie:document.getElementById('solieView'),whichside:document.getElementById('whichsideView'),menu:M,about:document.getElementById('aboutView'),pets:document.getElementById('petsView'),work:document.getElementById('work'),soon:SV,contact:CV},PR=document.getElementById('proj');
 let last='',gy=0,lastCat='';
 const navs=[...document.querySelectorAll('.top nav a')],back=document.getElementById('pBack');
 const route=()=>{let h=location.hash.slice(1);if(PJ[h]&&!shown(h)){location.replace('#'+((works.find(w=>w.href==='#'+h)||{}).cat||'work'));return}const SOON={},isS=!!SOON[h],isP=!!PJ[h],isG=!!CATS[h]&&!isS;
  if(isS){const[k,n]=SOON[h];soonO.d=SOL[k];drawSolid(soonO);document.getElementById('soonTitle').textContent=CATS[h].t;document.getElementById('soonNote').textContent=n}box.hidden=true;film.innerHTML='';if(CATS[last])gy=VIEWS.work.scrollTop;
- if(isP)renderProj(h);else document.title=isS?CATS[h].t+' | Coming soon | Itamar Tadmor':isG?CATS[h].t+' | Itamar Tadmor':h==='about'?'About me | Itamar Tadmor':h==='pets'?'About my pets | Itamar Tadmor':h==='contact'?'Contact | Itamar Tadmor':h==='projects'?'Projects | Itamar Tadmor':h==='solie'?'Solie | Itamar Tadmor':'Itamar Tadmor';
+ if(isP)renderProj(h);else document.title=isS?CATS[h].t+' | Coming soon | Itamar Tadmor':isG?CATS[h].t+' | Itamar Tadmor':h==='about'?'About me | Itamar Tadmor':h==='pets'?'About my pets | Itamar Tadmor':h==='contact'?'Contact | Itamar Tadmor':h==='projects'?'Projects | Itamar Tadmor':h==='solie'?'Solie | Itamar Tadmor':h==='whichside'?'WhichSide | Itamar Tadmor':'Itamar Tadmor';
  if(isG)renderGrid(h);
  const cat=isP?(works.find(w=>w.href==='#'+h)||{}).cat:h;if(isP&&cat){const bc=SOON[cat]?'work':cat;back.href='#'+bc;back.textContent='Back to '+CATS[bc].t}
- navs.forEach(a=>{const on=a.getAttribute('href')==='#'+(h==='solie'?'projects':cat);a.classList.toggle('on',on);if(on&&a.parentElement.scrollWidth>a.parentElement.clientWidth)a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-16});
+ navs.forEach(a=>{const on=a.getAttribute('href')==='#'+(h==='solie'||h==='whichside'?'projects':cat);a.classList.toggle('on',on);if(on&&a.parentElement.scrollWidth>a.parentElement.clientWidth)a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-16});
  const v=isS?'soon':isG?'work':h;H.classList.toggle('off',!!(VIEWS[v]||isP));for(const k in VIEWS)VIEWS[k].classList.toggle('off',v!==k);PR.classList.toggle('off',!isP);
  for(const k in VIEWS)if(k!=='work')VIEWS[k].scrollTop=0;VIEWS.work.scrollTop=(isG&&PJ[last]&&h===lastCat)?gy:0;PR.scrollTop=0;if(isG)lastCat=h;last=h};
 addEventListener('hashchange',route);route();
